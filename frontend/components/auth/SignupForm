@@ -1,0 +1,30 @@
+"use client";
+
+import { useState } from "react";
+import Input from "../ui/Input";
+import Button from "../ui/Button";
+import Card from "../ui/Card";
+
+export default function SignupForm() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const signup = async () => {
+    await fetch("http://localhost:5000/api/auth/signup", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ email, password }),
+    });
+
+    alert("Signup successful");
+    window.location.href = "/auth/login";
+  };
+
+  return (
+    <Card>
+      <Input placeholder="Email" onChange={(e: any) => setEmail(e.target.value)} />
+      <Input type="password" placeholder="Password" onChange={(e: any) => setPassword(e.target.value)} />
+      <Button onClick={signup}>Signup</Button>
+    </Card>
+  );
+}

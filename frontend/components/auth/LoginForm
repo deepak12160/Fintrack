@@ -1,0 +1,31 @@
+"use client";
+
+import { useState } from "react";
+import Input from "../ui/Input";
+import Button from "../ui/Button";
+import Card from "../ui/Card";
+
+export default function LoginForm() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const login = async () => {
+    const res = await fetch("http://localhost:5000/api/auth/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+    localStorage.setItem("token", data.token);
+    window.location.href = "/dashboard";
+  };
+
+  return (
+    <Card>
+      <Input placeholder="Email" onChange={(e: any) => setEmail(e.target.value)} />
+      <Input type="password" placeholder="Password" onChange={(e: any) => setPassword(e.target.value)} />
+      <Button onClick={login}>Login</Button>
+    </Card>
+  );
+}

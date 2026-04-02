@@ -1,0 +1,40 @@
+"use client";
+
+import { useState } from "react";
+
+export default function AddTransactionForm({ refresh }: any) {
+  const [amount, setAmount] = useState("");
+  const [description, setDescription] = useState("");
+
+  const addTransaction = async () => {
+    const token = localStorage.getItem("token");
+
+    await fetch("http://localhost:5000/api/transactions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        amount: Number(amount),
+        description,
+      }),
+    });
+
+    refresh();
+  };
+
+  return (
+    <div>
+      <input
+        placeholder="Amount"
+        onChange={(e) => setAmount(e.target.value)}
+      />
+      <input
+        placeholder="Description"
+        onChange={(e) => setDescription(e.target.value)}
+      />
+      <button onClick={addTransaction}>Add</button>
+    </div>
+  );
+}

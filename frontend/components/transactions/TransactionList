@@ -1,0 +1,14 @@
+import Card from "../ui/Card";
+
+export default function TransactionList({ data }: any) {
+  return (
+    <div>
+      {data.map((t: any, i: number) => (
+        <Card key={i}>
+          <strong>₹{t.amount}</strong>
+          <p>{t.description}</p>
+        </Card>
+      ))}
+    </div>
+  );
+}

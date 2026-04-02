@@ -1,0 +1,15 @@
+export default function Card({ children }: any) {
+  return (
+    <div
+      style={{
+        background: "white",
+        padding: "20px",
+        margin: "10px 0",
+        borderRadius: "10px",
+        boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
